@@ -1,0 +1,15 @@
+{
+	"luci-app-pon-status": {
+		"description": "Read-only access for the homepage PON status card",
+		"read": {
+			"ubus": {
+				"luci.zte-pon": [
+					"status_json"
+				],
+				"network.device": [
+					"status"
+				]
+			}
+		}
+	}
+}
