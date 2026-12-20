@@ -1,6 +1,8 @@
 name: Build ZWRT Firmware
 
 on:
+  schedule:
+    - cron: "0 14 * * *"
   workflow_dispatch:
     inputs:
       device:
@@ -216,5 +218,5 @@ jobs:
           name: "ZWRT ${{ needs.prepare.outputs.tag }}"
           body: |
             - Source: `fxfall/ZWRT@next` (`${{ needs.prepare.outputs.sha }}`)
-            - Devices: `${{ inputs.device }}`（`configs/<device>.config`）
+            - Devices: `${{ inputs.device || 'all' }}`（`configs/<device>.config`）
           files: release/*
