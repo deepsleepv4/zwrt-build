@@ -8,8 +8,9 @@
 
 ```
 configs/f7005mv3.config           F7005MV3 配置（编译机 .config-f7005mv3 的 diffconfig）
+configs/f7615mv30.config          F7615MV30 配置（编译机 .config-f7615mv30 的 diffconfig）
 overlay/package/...               编译前叠加进 ZWRT 源码树的定制文件
-.github/workflows/build-zwrt.yml  构建 workflow
+.github/workflows/build-zwrt.yml  构建 workflow（矩阵：两款机型可一次编完）
 ```
 
 ## 触发构建
@@ -18,13 +19,15 @@ Actions → **Build ZWRT Firmware** → Run workflow：
 
 | input | 默认 | 说明 |
 |---|---|---|
-| `config_file` | `configs/f7005mv3.config` | 配置文件路径 |
+| `device` | `all` | 构建机型：`all`（F7005MV3 + F7615MV30）、`f7005mv3`、`f7615mv30` |
 | `enable_ccache` | `true` | 启用 ccache + dl 缓存加速 |
 | `all_kmods` | `false` | 额外编译全部 kmod 并打包 |
 
+`all` 时两个机型在 matrix 中并行构建，产物合并发布到同一个 Release；也可只选单机型单独重编。
+
 ## 配置
 
-`configs/f7005mv3.config` 由编译机 `.config-f7005mv3` 经 `./scripts/diffconfig.sh` 生成（精简配置，只保留相对默认值的差异）。
+`configs/<device>.config` 由编译机 `.config-<device>` 经 `./scripts/diffconfig.sh` 生成（精简配置，只保留相对默认值的差异）。当前两份配置除 `CONFIG_TARGET_zte_zx279133_DEVICE_zte_<device>=y` 一行外完全相同。
 
 换机型或改配置：在编译机切到目标 `.config` 后
 
@@ -32,7 +35,7 @@ Actions → **Build ZWRT Firmware** → Run workflow：
 ./scripts/diffconfig.sh > configs/<name>.config
 ```
 
-提交到本仓库，触发构建时 `config_file` 填对应路径即可。
+提交到本仓库，触发构建时 `device` 选对应机型（或 `all`）即可。
 
 ## overlay
 
@@ -49,13 +52,17 @@ workflow 在 `make` 之前执行 `cp -a ../overlay/package/. package/`，把文�
 
 ## 产物
 
-构建成功后自动发布 Release：tag 为 `zwrt-<YYYYMMDD>-<短 sha>`（日期 Asia/Shanghai），资产在 `bin/targets/zte/zx279133/` 根目录收集，主要有：
+构建成功后自动发布 Release：tag 为 `zwrt-<YYYYMMDD>-<上游短 sha>`（日期 Asia/Shanghai）。各机型在 `bin/targets/zte/zx279133/` 的产物统一按机型改名后收集到同一个 Release：
 
 - `zwrt-zte-zx279133-zte_<机型>-squashfs-sysupgrade.bin`
 - `zwrt-zte-zx279133-zte_<机型>-initramfs.itb`
 - `zwrt-zte-zx279133-zte_<机型>.manifest`
-- `sha256sums`
+- `zwrt-zte-zx279133-rootfs-<机型>.cpio.gz`
+- `config-<机型>.buildinfo` / `feeds-<机型>.buildinfo` / `version-<机型>.buildinfo` / `profiles-<机型>.json`
+- `sha256sums-<机型>.txt`（该机型上述文件的 `sha256sum -b` 校验清单，可在 Release 资产目录下 `sha256sum -c`）
+
+`all_kmods` 时另附 `zwrt-kmods-packages-<机型>.tar.zst`。
 
 ## 缓存
 
-`zwrt/.ccache`（编译缓存）与 `zwrt/dl`（下载缓存）通过 actions/cache 持久化，key 带 `configs/` 文件哈希。首次冷构建约 45–90 分钟，命中缓存后大幅缩短。
+`zwrt/.ccache`（编译缓存）与 `zwrt/dl`（下载缓存）通过 actions/cache 持久化，key 带机型与 `configs/` 文件哈希。首次冷构建约 45–90 分钟，命中缓存后大幅缩短。
