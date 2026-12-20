@@ -25,6 +25,8 @@ Actions → **Build ZWRT Firmware** → Run workflow：
 
 `all` 时两个机型在 matrix 中并行构建，产物合并发布到同一个 Release；也可只选单机型单独重编。
 
+每天北京时间 22:00（UTC 14:00）自动按 `all` 构建一次（`schedule` 触发，等同 `device=all`、开启 ccache、不编全部 kmod）。
+
 ## 配置
 
 `configs/<device>.config` 由编译机 `.config-<device>` 经 `./scripts/diffconfig.sh` 生成（精简配置，只保留相对默认值的差异）。当前两份配置除 `CONFIG_TARGET_zte_zx279133_DEVICE_zte_<device>=y` 一行外完全相同。
