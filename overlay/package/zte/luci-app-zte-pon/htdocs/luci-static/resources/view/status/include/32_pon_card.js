@@ -46,7 +46,7 @@ function ponTitle(mode) {
 	if (m === 'xgspon')
 		return 'XGS-PON';
 	if (m === 'epon')
-		return '1G-EPON';
+		return 'EPON';
 	if (m === '10gepon' || m === '10gepon_asym' || m === '10gepon_sym' || m.indexOf('10gepon-') === 0 || m === '10g-epon')
 		return '10G-EPON';
 	return mode ? String(mode).toUpperCase() : 'PON';
