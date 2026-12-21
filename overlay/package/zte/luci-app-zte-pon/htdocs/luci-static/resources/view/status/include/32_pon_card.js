@@ -17,10 +17,6 @@ var callNetDevStatus = rpc.declare({
 var cardEl = null;
 var retryTimer = null;
 
-function flag(v) {
-	return v === true || v === 1 || v === '1' || v === 'true';
-}
-
 function num(v) {
 	var n = Number(v);
 	return isFinite(n) ? n : null;
@@ -118,11 +114,8 @@ function buildChildren(data) {
 	var optical = p && p.optical ? p.optical : {};
 	var stats = net && net.statistics ? net.statistics : {};
 	var linkUp = !!(net && net.carrier);
-	var onuNum = num(driver.onu_state_num);
-	var registered = onuNum === 5 && flag(driver.service_ready);
-	var stateShort = driver.onu_state ? String(driver.onu_state).replace(/\s*\(.*?\)\s*$/, '') : (onuNum != null ? 'O' + onuNum : '');
 	var modeTitle = ponTitle(driver.mode);
-	var stateLine = modeTitle + ' (' + (stateShort || (registered ? 'O5' : '--')) + ')';
+	var stateLine = modeTitle;
 	var onuId = num(driver.onu_id_num);
 	var tip = E('span', { 'class': 'cbi-tooltip' }, [
 		E('div', {}, 'ONU 状态: ' + (driver.onu_state || '-')),
@@ -139,7 +132,7 @@ function buildChildren(data) {
 	statsContent.push(tip);
 
 	return [
-		E('div', { 'class': 'ifacebox-head', 'style': 'font-weight:bold' }, ['PON']),
+		E('div', { 'class': 'ifacebox-head', 'style': 'font-weight:bold' }, ['pon']),
 		E('div', { 'class': 'ifacebox-body' }, [
 			E('img', {
 				'src': L.resource('icons/port_%s.svg').format(linkUp ? 'up' : 'down'),
