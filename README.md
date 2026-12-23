@@ -7,8 +7,8 @@
 ## 内容
 
 ```
-configs/<device>.config           机型配置（diffconfig）：f7005mv3 / f7615mv30 / g7615av5
-overlay/package/                  编译前叠加进源码树的定制文件（首页 PON 状态卡片 + ACL）
+configs/<device>.config           机型配置（diffconfig）：f7005mv3 / f7615mv30 / g7615av5 / g1615-cmcc
+overlay/package/                  编译前叠加进源码树的定制文件（首页 PON 状态卡片 + ACL、G1615 子机默认配置包 zmesh-slave）
 .github/workflows/build-zwrt.yml  构建 workflow
 ```
 
@@ -18,7 +18,7 @@ Actions → **Build ZWRT Firmware** → Run workflow：
 
 | input | 默认 | 说明 |
 |---|---|---|
-| `device` | `all` | `all`（三机型并行）或 `f7005mv3` / `f7615mv30` / `g7615av5` |
+| `device` | `all` | `all`（四机型并行）或 `f7005mv3` / `f7615mv30` / `g7615av5` / `g1615-cmcc` |
 | `enable_ccache` | `true` | 启用 ccache + dl 缓存 |
 | `all_kmods` | `false` | 编译全部 kmod 并打包 |
 

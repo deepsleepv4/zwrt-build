@@ -1,0 +1,24 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+#
+# Default to FTTR/Mesh slave (zero-touch zmesh-agent onboarding) on boards that
+# ship the zmesh-slave package. The marker in /etc/config/system survives
+# sysupgrade so later user changes are not overwritten.
+
+[ "$(uci -q get system.@system[0].zmesh_slave_defaults)" = "1" ] && exit 0
+[ -f /etc/config/zmesh ] || exit 0
+
+uci -q batch <<-'EOI'
+	set zmesh.global.enabled='0'
+	set zmesh.global.role='agent'
+	set zmesh.global.onboard_state='unconfigured'
+	set zmesh.global.backhaul_mode='wired'
+	set zmesh.global.smart_connect='0'
+	set zmesh.global.fttr_cascade='0'
+	delete zmesh.global.agent_disabled
+	delete zmesh.global.auto_adopt_fttr
+	set system.@system[0].zmesh_slave_defaults='1'
+	commit zmesh
+	commit system
+EOI
+exit 0

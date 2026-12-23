@@ -6,13 +6,14 @@ on:
   workflow_dispatch:
     inputs:
       device:
-        description: "构建机型（all = 三款一起编）"
+        description: "构建机型（all = 四款一起编）"
         type: choice
         options:
           - all
           - f7005mv3
           - f7615mv30
           - g7615av5
+          - g1615-cmcc
         default: all
       enable_ccache:
         description: "启用 ccache + dl 缓存加速（首次建缓存，后续编译大幅提速）"
@@ -53,7 +54,7 @@ jobs:
           DEVICE: ${{ inputs.device }}
         run: |
           if [ -z "$DEVICE" ] || [ "$DEVICE" = "all" ]; then
-            echo 'matrix={"device":["f7005mv3","f7615mv30","g7615av5"]}' >> "$GITHUB_OUTPUT"
+            echo 'matrix={"device":["f7005mv3","f7615mv30","g7615av5","g1615-cmcc"]}' >> "$GITHUB_OUTPUT"
           else
             echo "matrix={\"device\":[\"${DEVICE}\"]}" >> "$GITHUB_OUTPUT"
           fi
