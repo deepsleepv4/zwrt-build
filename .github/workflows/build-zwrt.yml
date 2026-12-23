@@ -169,15 +169,7 @@ jobs:
           R="$GITHUB_WORKSPACE/release/${D}"
           mkdir -p "$R"
           cp -v "$S/zwrt-zte-zx279133-zte_${D}-squashfs-sysupgrade.bin" \
-                "$S/zwrt-zte-zx279133-zte_${D}-initramfs.itb" \
-                "$S/zwrt-zte-zx279133-zte_${D}.manifest" "$R/"
-          cp -v "$S/zwrt-zte-zx279133-rootfs.cpio.gz" "$R/zwrt-zte-zx279133-rootfs-${D}.cpio.gz"
-          ( cd "$R" && sha256sum -b \
-              "zwrt-zte-zx279133-rootfs-${D}.cpio.gz" \
-              "zwrt-zte-zx279133-zte_${D}-initramfs.itb" \
-              "zwrt-zte-zx279133-zte_${D}-squashfs-sysupgrade.bin" \
-              "zwrt-zte-zx279133-zte_${D}.manifest" \
-              > "sha256sums-${D}.txt" )
+                "$S/zwrt-zte-zx279133-zte_${D}-initramfs.itb" "$R/"
           if [ "${ALL_KMODS}" = "true" ] && [ -d "$S/packages" ]; then
             tar -C "$S" -cf - packages | zstd -T0 -9 -o "$R/zwrt-kmods-packages-${D}.tar.zst"
           fi
