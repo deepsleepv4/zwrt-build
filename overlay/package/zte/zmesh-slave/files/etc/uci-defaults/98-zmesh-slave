@@ -12,7 +12,7 @@ uci -q batch <<-'EOI'
 	set zmesh.global.enabled='0'
 	set zmesh.global.role='agent'
 	set zmesh.global.onboard_state='unconfigured'
-	set zmesh.global.backhaul_mode='wired'
+	set zmesh.global.backhaul_policy='wired'
 	set zmesh.global.smart_connect='0'
 	set zmesh.global.fttr_cascade='0'
 	delete zmesh.global.agent_disabled
