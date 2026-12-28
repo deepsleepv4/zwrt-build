@@ -203,7 +203,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ needs.prepare.outputs.tag }}
-          name: "ZWRT ${{ needs.prepare.outputs.tag }}"
+          name: "${{ needs.prepare.outputs.tag }}"
           body: |
             - Source: `fxfall/ZWRT@next` (`${{ needs.prepare.outputs.sha }}`)
             - Devices: `${{ inputs.device || 'all' }}`（`configs/<device>.config`）
