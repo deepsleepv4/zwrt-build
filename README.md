@@ -30,9 +30,30 @@ Release tag：`zwrt-<YYYYMMDD>-<上游短 sha>`。每个机型包含：
 
 - `zwrt-zte-zx279133-zte_<机型>-squashfs-sysupgrade.bin`
 - `zwrt-zte-zx279133-zte_<机型>-initramfs.itb`
-- `zwrt-zte-zx279133-zte_<机型>.manifest`
-- `zwrt-zte-zx279133-rootfs-<机型>.cpio.gz`
-- `sha256sums-<机型>.txt`
+- 勾选 `all_kmods` 时额外附带 `zwrt-kmods-packages-<机型>.tar.zst`
+
+## 已启用的软件包
+
+除上游默认包外，`configs/<device>.config` 四机型共同开启：
+
+| 类别 | 包 |
+|---|---|
+| LuCI 应用 / 中文语言包 | `luci-app-nlbwmon`、`luci-app-upnp`、`luci-app-zte-audit`、`luci-app-zte-iptv`、`luci-theme-argon`；中文包 `luci-i18n-argon-config-zh-cn`、`luci-i18n-nlbwmon-zh-cn`、`luci-i18n-upnp-zh-cn`、`luci-i18n-zte-iptv-zh-cn` |
+| 流量统计 | `nlbwmon`（基于 conntrack 的带宽统计，30s 刷新 / 24h 落盘） |
+| 业务 / 命令行工具 | `bash`、`coreutils`（base64 / nohup / timeout）、`curl`、`tcping`、`unzip`、`miniupnpd-nftables`、`zte-audit`、`zte-iptv-msd`、`zte-iptv-omcproxy` |
+| 内核模块 | `kmod-bonding`、`kmod-mii`、`kmod-netlink-diag`、`kmod-nf-socket`、`kmod-nf-tproxy`、`kmod-nft-bridge`、`kmod-nft-socket`、`kmod-nft-tproxy`、`kmod-vrf` |
+| Lua / 基础库 | `lua`、`liblua`、`luci-lib-*`、`ucode-mod-lua`、`libcurl`、`libyaml`、`libubus-lua`、`lyaml` 等 |
+
+按机型额外开启：
+
+| 机型 | 额外包 |
+|---|---|
+| `f7005mv3` | `kmod-usb-net-rtl8152`、`r8152-firmware`、`librt` |
+| `f7615mv30` | `zmeshd`、`zmeshd-ir`、`zmesh-backhaul`、`zmesh-ctl`、`luci-app-zmesh`、`luci-i18n-zmesh-zh-cn`、`kmod-usb-net-rtl8152`、`r8152-firmware` |
+| `g7615av5` | `zmeshd`、`zmeshd-ir`、`zmesh-ctl`、`luci-app-zmesh`、`luci-i18n-zmesh-zh-cn`、`iwinfo`、`kmod-usb-net-rtl8152`、`r8152-firmware`、`librt` |
+| `g1615-cmcc` | `zmeshd`、`zmeshd-ir`、`zmesh-ctl`、`zmesh-slave`（overlay 子机默认配置）、`luci-app-zmesh`、`luci-i18n-zmesh-zh-cn`、`librt` |
+
+> 依赖包（如 `luci-lib-chartjs`、`kmod-nf-conntrack-netlink`）由 Kconfig `select` 自动带入，不单独列出；完整清单以 `configs/<device>.config` 为准。
 
 ## 配置
 
