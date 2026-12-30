@@ -39,7 +39,7 @@ Release tag：`zwrt-<YYYYMMDD>-<上游短 sha>`。每个机型包含：
 | 类别 | 包 |
 |---|---|
 | LuCI 应用 / 中文语言包 | `luci-app-nlbwmon`、`luci-app-upnp`、`luci-app-zte-audit`、`luci-app-zte-iptv`、`luci-theme-argon`；中文包 `luci-i18n-argon-config-zh-cn`、`luci-i18n-nlbwmon-zh-cn`、`luci-i18n-upnp-zh-cn`、`luci-i18n-zte-iptv-zh-cn` |
-| 流量统计 | `nlbwmon`（基于 conntrack 的带宽统计，30s 刷新 / 24h 落盘） |
+| 流量统计 | `nlbwmon` |
 | 业务 / 命令行工具 | `bash`、`coreutils`（base64 / nohup / timeout）、`curl`、`tcping`、`unzip`、`miniupnpd-nftables`、`zte-audit`、`zte-iptv-msd`、`zte-iptv-omcproxy` |
 | 内核模块 | `kmod-bonding`、`kmod-mii`、`kmod-netlink-diag`、`kmod-nf-socket`、`kmod-nf-tproxy`、`kmod-nft-bridge`、`kmod-nft-socket`、`kmod-nft-tproxy`、`kmod-vrf` |
 | Lua / 基础库 | `lua`、`liblua`、`luci-lib-*`、`ucode-mod-lua`、`libcurl`、`libyaml`、`libubus-lua`、`lyaml` 等 |
