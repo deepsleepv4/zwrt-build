@@ -1,8 +1,8 @@
 # zwrt-build
 
-基于 [fxfall/ZWRT](https://github.com/fxfall/ZWRT) `next` 分支的 GitHub Actions 固件构建仓库。
+基于 [fxfall/ZWRT](https://github.com/fxfall/ZWRT) `master` 分支的 GitHub Actions 固件构建仓库。
 
-不 fork 源码树：构建时 clone 上游 `next`，套用本仓库配置与 overlay 后编译，产物自动发布到 Releases。
+不 fork 源码树：构建时 clone 上游 `master`，套用本仓库配置与 overlay 后编译，产物自动发布到 Releases。
 
 ## 内容
 
